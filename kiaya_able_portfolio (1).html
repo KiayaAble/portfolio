@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kiaya Able — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0B1628;
+    --navy2: #132240;
+    --steel: #1E3A5F;
+    --accent: #2D82B7;
+    --accent2: #38A3D4;
+    --gold: #C9922A;
+    --gold2: #E8AF4A;
+    --light: #F0F5FA;
+    --lighter: #F8FAFC;
+    --white: #FFFFFF;
+    --text: #1A2B3C;
+    --muted: #5A7A99;
+    --border: rgba(45,130,183,0.15);
+    --glow: rgba(45,130,183,0.08);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--lighter);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(11,22,40,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(45,130,183,0.2);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%;
+    height: 64px;
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 1.15rem;
+    color: var(--white); letter-spacing: -0.01em;
+  }
+  .nav-logo span { color: var(--accent2); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.85rem; font-weight: 500; letter-spacing: 0.06em;
+    color: rgba(255,255,255,0.65); text-decoration: none;
+    text-transform: uppercase; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent2); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: flex; align-items: center;
+    position: relative; overflow: hidden;
+    padding: 100px 5% 60px;
+  }
+  .hero-grid {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image:
+      linear-gradient(var(--accent) 1px, transparent 1px),
+      linear-gradient(90deg, var(--accent) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-glow {
+    position: absolute; width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(45,130,183,0.12) 0%, transparent 70%);
+    top: -100px; right: -100px; pointer-events: none;
+  }
+  .hero-content { position: relative; max-width: 1100px; margin: 0 auto; width: 100%; }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(45,130,183,0.12); border: 1px solid rgba(45,130,183,0.3);
+    border-radius: 100px; padding: 6px 16px;
+    font-size: 0.78rem; font-weight: 500; color: var(--accent2);
+    letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 1.5rem;
+  }
+  .hero-tag::before {
+    content: ''; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent2); animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.8)} }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 800; line-height: 0.95;
+    color: var(--white); letter-spacing: -0.03em;
+    margin-bottom: 0.5rem;
+  }
+  .hero h1 .accent { color: var(--accent2); display: block; }
+  .hero-subtitle {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    color: rgba(255,255,255,0.5); font-weight: 300;
+    margin: 1.5rem 0 2.5rem; max-width: 560px; line-height: 1.7;
+  }
+  .hero-badges { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 3rem; }
+  .badge {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 6px; padding: 6px 14px;
+    font-size: 0.8rem; color: rgba(255,255,255,0.7); font-weight: 400;
+  }
+  .badge.gold { border-color: rgba(201,146,42,0.4); color: var(--gold2); background: rgba(201,146,42,0.08); }
+  .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--accent); color: white; border: none;
+    padding: 13px 28px; border-radius: 8px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 500;
+    cursor: pointer; text-decoration: none; letter-spacing: 0.02em;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--accent2); transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent; color: rgba(255,255,255,0.8);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 13px 28px; border-radius: 8px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 500;
+    cursor: pointer; text-decoration: none; letter-spacing: 0.02em;
+    transition: border-color 0.2s, color 0.2s;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--accent2); color: var(--accent2); }
+
+  .hero-stats {
+    position: absolute; right: 0; top: 50%; transform: translateY(-50%);
+    display: flex; flex-direction: column; gap: 20px;
+  }
+  .stat-card {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(45,130,183,0.2);
+    border-radius: 12px; padding: 20px 24px; text-align: center;
+    min-width: 140px;
+  }
+  .stat-num {
+    font-family: 'Syne', sans-serif; font-size: 2rem;
+    font-weight: 800; color: var(--accent2); display: block;
+  }
+  .stat-label { font-size: 0.72rem; color: rgba(255,255,255,0.45); text-transform: uppercase; letter-spacing: 0.08em; }
+
+  /* ── SECTIONS ── */
+  section { padding: 90px 5%; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.75rem; font-weight: 500; color: var(--accent);
+    text-transform: uppercase; letter-spacing: 0.12em;
+    display: flex; align-items: center; gap: 10px; margin-bottom: 0.75rem;
+  }
+  .section-label::after {
+    content: ''; flex: 1; max-width: 40px; height: 1px; background: var(--accent);
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif; font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 700; color: var(--navy); letter-spacing: -0.02em;
+    margin-bottom: 3rem; line-height: 1.1;
+  }
+  .section-title span { color: var(--accent); }
+
+  /* ── ABOUT ── */
+  #about { background: var(--white); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+  .about-text p {
+    font-size: 1rem; color: #3A5570; line-height: 1.85; margin-bottom: 1.25rem;
+  }
+  .about-highlights { display: flex; flex-direction: column; gap: 16px; margin-top: 2rem; }
+  .highlight-item {
+    display: flex; gap: 14px; align-items: flex-start;
+    padding: 16px 20px;
+    background: var(--light); border-radius: 10px;
+    border-left: 3px solid var(--accent);
+  }
+  .highlight-icon { font-size: 1.2rem; margin-top: 1px; }
+  .highlight-text strong { display: block; font-size: 0.9rem; font-weight: 500; color: var(--navy); margin-bottom: 2px; }
+  .highlight-text span { font-size: 0.82rem; color: var(--muted); }
+
+  .about-right { display: flex; flex-direction: column; gap: 20px; }
+  .info-card {
+    background: var(--lighter); border: 1px solid var(--border);
+    border-radius: 12px; padding: 24px;
+  }
+  .info-card h4 {
+    font-family: 'Syne', sans-serif; font-size: 0.8rem; font-weight: 700;
+    color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em;
+    margin-bottom: 14px;
+  }
+  .info-row { display: flex; justify-content: space-between; align-items: center;
+    padding: 8px 0; border-bottom: 1px solid var(--border); }
+  .info-row:last-child { border-bottom: none; }
+  .info-row .label { font-size: 0.82rem; color: var(--muted); }
+  .info-row .value { font-size: 0.85rem; font-weight: 500; color: var(--text); }
+  .status-dot {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 0.82rem; font-weight: 500; color: #1a7a3e;
+  }
+  .status-dot::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #2ecc71; animation: pulse 2s infinite; }
+
+  /* ── EDUCATION ── */
+  #education { background: var(--lighter); }
+  .edu-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .edu-card {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 16px; padding: 32px; position: relative; overflow: hidden;
+  }
+  .edu-card.featured { border-color: var(--accent); }
+  .edu-card.featured::before {
+    content: 'MSc';
+    position: absolute; top: 20px; right: 20px;
+    background: var(--accent); color: white;
+    font-size: 0.7rem; font-weight: 500; letter-spacing: 0.06em;
+    padding: 4px 12px; border-radius: 100px; text-transform: uppercase;
+  }
+  .edu-card::after {
+    content: ''; position: absolute; bottom: 0; left: 0;
+    width: 100%; height: 3px; background: var(--accent); opacity: 0.3;
+  }
+  .edu-card.featured::after { opacity: 1; }
+  .edu-degree {
+    font-family: 'Syne', sans-serif; font-size: 1.15rem; font-weight: 700;
+    color: var(--navy); margin-bottom: 6px; line-height: 1.3;
+  }
+  .edu-school { font-size: 0.9rem; color: var(--accent); font-weight: 500; margin-bottom: 4px; }
+  .edu-dates { font-size: 0.8rem; color: var(--muted); margin-bottom: 20px; }
+  .edu-bullets { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .edu-bullets li {
+    font-size: 0.84rem; color: #3A5570; padding-left: 14px; position: relative; line-height: 1.5;
+  }
+  .edu-bullets li::before { content: '▸'; position: absolute; left: 0; color: var(--accent); font-size: 0.7rem; top: 3px; }
+
+  /* ── CAD SKILLS ── */
+  #cad { background: var(--navy); }
+  #cad .section-title { color: var(--white); }
+  #cad .section-title span { color: var(--accent2); }
+  .cad-intro { font-size: 0.95rem; color: rgba(255,255,255,0.55); max-width: 640px; margin-bottom: 3rem; line-height: 1.7; }
+  .cad-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .cad-card {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(45,130,183,0.2);
+    border-radius: 14px; padding: 24px;
+    transition: border-color 0.2s, background 0.2s;
+    cursor: default;
+  }
+  .cad-card:hover { border-color: rgba(56,163,212,0.5); background: rgba(45,130,183,0.07); }
+  .cad-card-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 12px; }
+  .cad-name {
+    font-family: 'Syne', sans-serif; font-size: 0.95rem; font-weight: 700;
+    color: var(--white); line-height: 1.3;
+  }
+  .cad-tag {
+    font-size: 0.65rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.07em;
+    padding: 3px 8px; border-radius: 4px; white-space: nowrap; margin-left: 8px; margin-top: 2px;
+  }
+  .tag-3d { background: rgba(45,130,183,0.2); color: var(--accent2); }
+  .tag-2d { background: rgba(201,146,42,0.2); color: var(--gold2); }
+  .tag-bim { background: rgba(46,204,113,0.15); color: #5dda8e; }
+  .cad-desc { font-size: 0.8rem; color: rgba(255,255,255,0.45); line-height: 1.6; }
+  .cad-formats { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 5px; }
+  .fmt {
+    font-family: 'DM Mono', monospace; font-size: 0.68rem;
+    background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.45);
+    padding: 2px 7px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.08);
+  }
+
+  /* ── EXPERIENCE ── */
+  #experience { background: var(--white); }
+  .exp-timeline { position: relative; padding-left: 28px; }
+  .exp-timeline::before {
+    content: ''; position: absolute; left: 8px; top: 8px; bottom: 8px;
+    width: 2px; background: linear-gradient(to bottom, var(--accent), transparent);
+  }
+  .exp-item { position: relative; margin-bottom: 40px; }
+  .exp-item::before {
+    content: ''; position: absolute; left: -24px; top: 8px;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--accent); border: 2px solid var(--white);
+    box-shadow: 0 0 0 3px rgba(45,130,183,0.2);
+  }
+  .exp-item.current::before { background: var(--accent2); animation: pulse 2s infinite; }
+  .exp-header { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; margin-bottom: 8px; }
+  .exp-role {
+    font-family: 'Syne', sans-serif; font-size: 1.05rem; font-weight: 700; color: var(--navy);
+  }
+  .exp-org { font-size: 0.88rem; color: var(--accent); font-weight: 500; }
+  .exp-dates {
+    font-size: 0.78rem; color: var(--muted); margin-left: auto;
+    background: var(--light); padding: 3px 10px; border-radius: 100px;
+  }
+  .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .exp-bullets li { font-size: 0.86rem; color: #3A5570; padding-left: 14px; position: relative; line-height: 1.55; }
+  .exp-bullets li::before { content: '▸'; position: absolute; left: 0; color: var(--accent); font-size: 0.7rem; top: 3px; }
+
+  /* ── SKILLS ── */
+  #skills { background: var(--lighter); }
+  .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .skill-group {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 14px; padding: 28px;
+  }
+  .skill-group h4 {
+    font-family: 'Syne', sans-serif; font-size: 0.8rem; font-weight: 700;
+    color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em;
+    margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
+  }
+  .skill-list { display: flex; flex-direction: column; gap: 8px; }
+  .skill-item { display: flex; align-items: center; gap: 10px; }
+  .skill-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+  .skill-name { font-size: 0.84rem; color: var(--text); }
+
+  /* ── ACHIEVEMENTS ── */
+  #achievements { background: var(--white); }
+  .achieve-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .achieve-card {
+    background: var(--lighter); border: 1px solid var(--border);
+    border-radius: 12px; padding: 22px 24px;
+    display: flex; align-items: flex-start; gap: 16px;
+  }
+  .achieve-icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    background: rgba(45,130,183,0.1); border: 1px solid rgba(45,130,183,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; flex-shrink: 0;
+  }
+  .achieve-text strong { display: block; font-size: 0.9rem; font-weight: 500; color: var(--navy); margin-bottom: 3px; }
+  .achieve-text span { font-size: 0.8rem; color: var(--muted); }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--navy);
+    text-align: center;
+  }
+  #contact .section-title { color: var(--white); }
+  #contact .section-title span { color: var(--accent2); }
+  .contact-sub { font-size: 1rem; color: rgba(255,255,255,0.5); margin-bottom: 3rem; max-width: 500px; margin-left: auto; margin-right: auto; line-height: 1.7; }
+  .contact-cards { display: flex; justify-content: center; flex-wrap: wrap; gap: 20px; margin-bottom: 3rem; }
+  .contact-card {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(45,130,183,0.25);
+    border-radius: 14px; padding: 28px 36px; min-width: 200px;
+    text-align: center; transition: border-color 0.2s;
+  }
+  .contact-card:hover { border-color: var(--accent2); }
+  .contact-card .c-label { font-size: 0.72rem; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px; }
+  .contact-card .c-value { font-size: 0.92rem; font-weight: 500; color: var(--white); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #060e1a; text-align: center;
+    padding: 28px 5%; border-top: 1px solid rgba(255,255,255,0.05);
+  }
+  footer p { font-size: 0.78rem; color: rgba(255,255,255,0.25); }
+  footer span { color: var(--accent2); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero-stats { display: none; }
+    .about-grid, .edu-cards, .cad-grid, .skills-grid, .achieve-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    nav { padding: 0 4%; }
+    .nav-links { display: none; }
+    .hero h1 { font-size: 2.6rem; }
+    section { padding: 60px 4%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Kiaya <span>Able</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#cad">CAD Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Available for AI Research Projects</div>
+    <h1>
+      Kiaya
+      <span class="accent">Able</span>
+    </h1>
+    <p class="hero-subtitle">
+      Physics & Mechanical Engineering professional. Expert across 9 CAD platforms with 2+ years building precision digital assets for cutting-edge AI research.
+    </p>
+    <div class="hero-badges">
+      <span class="badge">MSc Mechanical Engineering — UCF</span>
+      <span class="badge">BSc Physics — UCF</span>
+      <span class="badge gold">CAD Digital Asset Developer</span>
+      <span class="badge">AI Research Contributor</span>
+    </div>
+    <div class="hero-cta">
+      <a href="#cad" class="btn-primary">View CAD Proficiency</a>
+      <a href="#contact" class="btn-outline">Get in Touch</a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat-card">
+        <span class="stat-num">9</span>
+        <span class="stat-label">CAD Platforms</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">2+</span>
+        <span class="stat-label">Years CAD Exp</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">85%</span>
+        <span class="stat-label">Student Pass Rate</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-label">About</div>
+    <h2 class="section-title">Physics meets <span>precision engineering</span></h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          Kiaya Able is a University of Central Florida graduate with a Bachelor of Science in Physics and a Master of Science in Mechanical Engineering — combining deep scientific foundations with hands-on proficiency across nine professional CAD platforms.
+        </p>
+        <p>
+          From parametric solid modeling in AutoDesk Inventor and AutoCAD Mechanical, to open-source BIM workflows in FreeCAD BIM/IFC and BlenderBIM/Bonsai, Kiaya brings both technical creativity and rigorous scientific thinking to every digital asset challenge.
+        </p>
+        <p>
+          Contributing to cutting-edge AI research by designing, validating, and delivering precision 3D and 2D digital assets across multi-format pipelines — including .step, .obj, .stl, .ifc, .fbx, and .dxf.
+        </p>
+        <div class="about-highlights">
+          <div class="highlight-item">
+            <div class="highlight-icon">⚛</div>
+            <div class="highlight-text">
+              <strong>Physics-Grounded Accuracy</strong>
+              <span>Validates all geometry against real physical principles — quantum, classical, and thermodynamic</span>
+            </div>
+          </div>
+          <div class="highlight-item">
+            <div class="highlight-icon">◈</div>
+            <div class="highlight-text">
+              <strong>AI-Ready Asset Pipelines</strong>
+              <span>Builds scalable, variation-rich 3D libraries structured for ML training and spatial reasoning</span>
+            </div>
+          </div>
+          <div class="highlight-item">
+            <div class="highlight-icon">⟴</div>
+            <div class="highlight-text">
+              <strong>Async & Remote Ready</strong>
+              <span>Experienced in version-controlled, asynchronous workflows across distributed research teams</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="about-right">
+        <div class="info-card">
+          <h4>Personal Information</h4>
+          <div class="info-row"><span class="label">Full Name</span><span class="value">Kiaya Able</span></div>
+          <div class="info-row"><span class="label">Date of Birth</span><span class="value">April 2, 2002</span></div>
+          <div class="info-row"><span class="label">Location</span><span class="value">Orlando, FL 32808</span></div>
+          <div class="info-row"><span class="label">Phone</span><span class="value">+1 (407) 444-1266</span></div>
+          <div class="info-row"><span class="label">Email</span><span class="value">xbaee420@yahoo.com</span></div>
+          <div class="info-row"><span class="label">Status</span><span class="value"><span class="status-dot">Available to hire</span></span></div>
+        </div>
+        <div class="info-card">
+          <h4>Technical Computing</h4>
+          <div class="info-row"><span class="label">Languages</span><span class="value">Python, MATLAB, Mathematica</span></div>
+          <div class="info-row"><span class="label">Documentation</span><span class="value">LaTeX, Academic Writing</span></div>
+          <div class="info-row"><span class="label">Collaboration</span><span class="value">Version control, async tools</span></div>
+          <div class="info-row"><span class="label">Analysis</span><span class="value">Data modeling, FEA, simulation</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-inner">
+    <div class="section-label">Education</div>
+    <h2 class="section-title">Academic <span>foundation</span></h2>
+    <div class="edu-cards">
+      <div class="edu-card featured">
+        <div class="edu-degree">Master of Science in<br>Mechanical Engineering</div>
+        <div class="edu-school">University of Central Florida (UCF)</div>
+        <div class="edu-dates">2025 – 2026 · Orlando, Florida</div>
+        <ul class="edu-bullets">
+          <li>Graduate research bridging mechanical engineering with AI-driven simulation and CAD asset development</li>
+          <li>Advanced coursework: mechanical design, finite element analysis, materials science, engineering mathematics</li>
+          <li>Applying AutoDesk Inventor, AutoCAD Mechanical, and FreeCAD directly to graduate-level design projects</li>
+          <li>Leveraging physics foundations to develop precision digital assets for AI research initiatives</li>
+        </ul>
+      </div>
+      <div class="edu-card">
+        <div class="edu-degree">Bachelor of Science<br>in Physics</div>
+        <div class="edu-school">University of Central Florida (UCF)</div>
+        <div class="edu-dates">September 2020 – September 2024 · Graduated</div>
+        <ul class="edu-bullets">
+          <li>Classical Mechanics, Electromagnetism, Quantum Mechanics, Thermodynamics, Mathematical Physics</li>
+          <li>Member of Society of Physics Students (SPS) and UCF Physics Club</li>
+          <li>Dean's List 2022 & 2023 — graduated at age 22, on schedule</li>
+          <li>UCF STEM Expo — presented original research poster on wave mechanics</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAD SKILLS -->
+<section id="cad">
+  <div class="section-inner">
+    <div class="section-label" style="color: var(--accent2);">CAD & BIM Proficiency</div>
+    <h2 class="section-title">Nine platforms.<br><span>One specialist.</span></h2>
+    <p class="cad-intro">Professional-grade competency across the full CAD and BIM stack — from parametric solid modeling and NURBS surfaces to IFC-native BIM authoring and constraint-based 2D drafting. Every tool deployed in live AI research asset pipelines.</p>
+    <div class="cad-grid">
+
+      <div class="cad-card">
+        <div class="cad-card-header">
+          <div class="cad-name">AutoDesk Inventor</div>
+          <span class="cad-tag tag-3d">3D</span>
+        </div>
+        <div class="cad-desc">Parametric solid modeling, assembly design, constraint-based part engineering, motion simulation, and technical drawing generation for physics-accurate AI 3D asset pipelines.</div>
+        <div class="cad-formats"><span class="fmt">.ipt</span><span class="fmt">.iam</span><span class="fmt">.step</span><span class="fmt">.stl</span></div>
+      </div>
+
+      <div class="cad-card">
+        <div class="cad-card-header">
+          <div class="cad-name">AutoCAD Mechanical</div>
+          <span class="cad-tag tag-2d">2D</span>
+        </div>
+        <div class="cad-desc">Precision 2D mechanical drafting, annotation, geometric tolerancing, standards-compliant layouts, and engineering documentation for AI research prototypes and digital asset libraries.</div>
+        <div class="cad-formats"><span class="fmt">.dwg</span><span class="fmt">.dxf</span><span class="fmt">.pdf</span></div>
+      </div>
+
+      <div class="cad-card">
+        <div class="cad-card-header">
+          <div class="cad-name">FreeCAD</div>
+          <span class="cad-tag tag-3d">3D</span>
+        </div>
+        <div class="cad-desc">Open-source 3D parametric modeling using Part Design and Sketcher workbenches; sketch-based feature creation, assembly modeling, and multi-format export for AI pipelines.</div>
+        <div class="cad-formats"><span class="fmt">.fcstd</span><span class="fmt">.step</span><span class="fmt">.obj</span><span class="fmt">.stl</span></div>
+      </div>
+
+      <div class="cad-card">
+        <div class="cad-card-header">
+          <div class="cad-name">FreeCAD BIM / IFC</div>
+          <span class="cad-tag tag-bim">BIM</span>
+        </div>
+        <div class="cad-desc">Building Information Modeling with IFC schema-compliant export; architectural and structural component authoring with structured metadata for AI spatial reasoning datasets.</div>
+        <div class="cad-formats"><span class="fmt">.ifc</span><span class="fmt">.ifczip</span><span class="fmt">.step</span></div>
+      </div>
+
+      <div class="cad-card">
+        <div class="cad-card-header">
+          <div class="cad-name">BlenderBIM / Bonsai</div>
+          <span class="cad-tag tag-bim">BIM</span>
+        </div>
+        <div class="cad-desc">Open BIM authoring and IFC-native 3D modeling within Blender; procedural geometry nodes-driven assets, richly detailed environments, and scalable AI training datasets.</div>
+        <div class="cad-formats"><span class="fmt">.ifc</span><span class="fmt">.blend</span><span class="fmt">.fbx</span><span class="fmt">.obj</span></div>
+      </div>
+
+      <div class="cad-card">
+        <div class="cad-card-header">
+          <div class="cad-name">Rhino 3D</div>
+          <span class="cad-tag tag-3d">3D</span>
+        </div>
+        <div class="cad-desc">NURBS-based freeform surface modeling and precision 3D geometry; complex organic and mechanical forms, mesh refinement, and export-ready assets for AI visual and spatial datasets.</div>
+        <div class="cad-formats"><span class="fmt">.3dm</span><span class="fmt">.step</span><span class="fmt">.obj</span><span class="fmt">.stl</span></div>
+      </div>
+
+      <div class="cad-card">
+        <div class="cad-card-header">
+          <div class="cad-name">VectorWorks</div>
+          <span class="cad-tag tag-2d">2D/3D</span>
+        </div>
+        <div class="cad-desc">2D/3D architectural and technical drafting; space planning, section and elevation generation, and design documentation supporting AI-assisted design analysis and spatial data workflows.</div>
+        <div class="cad-formats"><span class="fmt">.vwx</span><span class="fmt">.dxf</span><span class="fmt">.ifc</span></div>
+      </div>
+
+      <div class="cad-card">
+        <div class="cad-card-header">
+          <div class="cad-name">LibreCAD / QCAD CE</div>
+          <span class="cad-tag tag-2d">2D</span>
+        </div>
+        <div class="cad-desc">Open-source 2D CAD drafting for technical drawings, schematics, and layout plans; DXF/DWG-compatible workflows enabling lightweight asset documentation in cross-platform environments.</div>
+        <div class="cad-formats"><span class="fmt">.dxf</span><span class="fmt">.dwg</span><span class="fmt">.svg</span></div>
+      </div>
+
+      <div class="cad-card">
+        <div class="cad-card-header">
+          <div class="cad-name">SolveSpace</div>
+          <span class="cad-tag tag-3d">3D</span>
+        </div>
+        <div class="cad-desc">Constraint-based parametric 2D/3D modeling with rigorous geometric and dimensional solving; precise mechanical linkages, tolerance-critical components, and lightweight AI asset prototyping.</div>
+        <div class="cad-formats"><span class="fmt">.slvs</span><span class="fmt">.step</span><span class="fmt">.stl</span><span class="fmt">.dxf</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-inner">
+    <div class="section-label">Experience</div>
+    <h2 class="section-title">Research &amp; <span>work history</span></h2>
+    <div class="exp-timeline">
+
+      <div class="exp-item current">
+        <div class="exp-header">
+          <span class="exp-role">CAD Digital Asset Developer</span>
+          <span class="exp-org">AI Research Project (Contract)</span>
+          <span class="exp-dates">2024 – 2026 · 2 Years</span>
+        </div>
+        <ul class="exp-bullets">
+          <li>Designing and iterating precision 3D mechanical and architectural models using AutoDesk Inventor, AutoCAD Mechanical, and FreeCAD for physics-accurate AI training geometry</li>
+          <li>Authoring IFC-compliant BIM models in FreeCAD BIM/IFC and BlenderBIM/Bonsai to support AI spatial reasoning, environment understanding, and simulation datasets</li>
+          <li>Developing procedural and parametric digital assets using Blender geometry nodes for scalable, variation-rich machine learning training libraries</li>
+          <li>Exporting and optimizing multi-format assets (.step, .obj, .stl, .ifc, .fbx, .dxf) for seamless integration into AI and ML research pipelines</li>
+          <li>Applying physics domain expertise to validate simulation-ready geometry for scientific accuracy and plausibility</li>
+          <li>Collaborating asynchronously on version-controlled digital asset libraries, maintaining consistency and quality standards</li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <span class="exp-role">Research Assistant (Volunteer)</span>
+          <span class="exp-org">UCF Department of Physics</span>
+          <span class="exp-dates">2023 – 2024</span>
+        </div>
+        <ul class="exp-bullets">
+          <li>Assisted faculty in designing and conducting laboratory experiments</li>
+          <li>Collected, analyzed, and interpreted experimental data using Python</li>
+          <li>Contributed to research documentation, academic presentations, and CAD-assisted experimental setups</li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <span class="exp-role">Physics Tutor</span>
+          <span class="exp-org">UCF Academic Assistance</span>
+          <span class="exp-dates">2022 – 2024</span>
+        </div>
+        <ul class="exp-bullets">
+          <li>Delivered one-on-one tutoring for introductory and intermediate physics courses</li>
+          <li>Created clear, structured explanations of complex physics concepts — directly applicable to AI prompt development</li>
+          <li>Achieved over 85% student pass-rate improvement through tailored instruction</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-label">Core Skills</div>
+    <h2 class="section-title">Capabilities &amp; <span>expertise</span></h2>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <h4>Physics Domain</h4>
+        <div class="skill-list">
+          <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">Classical & Quantum Mechanics</span></div>
+          <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">Electromagnetism</span></div>
+          <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">Thermodynamics</span></div>
+          <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">Mathematical Physics</span></div>
+          <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">Wave Mechanics</span></div>
+          <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">Finite Element Analysis</span></div>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>AI Research</h4>
+        <div class="skill-list">
+          <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">LLM Prompt Engineering</span></div>
+          <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">AI Response Evaluation</span></div>
+          <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">STEM Domain Reasoning</span></div>
+          <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">3D Asset Pipeline Dev</span></div>
+          <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">ML Training Data Design</span></div>
+          <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">Simulation Geometry Validation</span></div>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>Technical Computing</h4>
+        <div class="skill-list">
+          <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">Python</span></div>
+          <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">MATLAB</span></div>
+          <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">Mathematica</span></div>
+          <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">LaTeX Documentation</span></div>
+          <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">Data Analysis & Modeling</span></div>
+          <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">Version Control (async)</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="section-inner">
+    <div class="section-label">Achievements</div>
+    <h2 class="section-title">Recognition &amp; <span>activities</span></h2>
+    <div class="achieve-grid">
+      <div class="achieve-card">
+        <div class="achieve-icon">🎓</div>
+        <div class="achieve-text">
+          <strong>MSc Mechanical Engineering</strong>
+          <span>University of Central Florida · 2025 – 2026</span>
+        </div>
+      </div>
+      <div class="achieve-card">
+        <div class="achieve-icon">⚡</div>
+        <div class="achieve-text">
+          <strong>BSc Physics — Graduated with Honors</strong>
+          <span>University of Central Florida · September 2024</span>
+        </div>
+      </div>
+      <div class="achieve-card">
+        <div class="achieve-icon">🏆</div>
+        <div class="achieve-text">
+          <strong>Dean's List — 2022 & 2023</strong>
+          <span>University of Central Florida — consecutive years</span>
+        </div>
+      </div>
+      <div class="achieve-card">
+        <div class="achieve-icon">🔭</div>
+        <div class="achieve-text">
+          <strong>UCF STEM Expo — Research Presenter</strong>
+          <span>Original research poster on wave mechanics</span>
+        </div>
+      </div>
+      <div class="achieve-card">
+        <div class="achieve-icon">⚛</div>
+        <div class="achieve-text">
+          <strong>Society of Physics Students (SPS)</strong>
+          <span>Active member — UCF chapter</span>
+        </div>
+      </div>
+      <div class="achieve-card">
+        <div class="achieve-icon">🌱</div>
+        <div class="achieve-text">
+          <strong>Volunteer Science Educator</strong>
+          <span>Orlando-area middle schools STEM outreach</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-label" style="color: var(--accent2); justify-content: center;">Contact</div>
+    <h2 class="section-title" style="text-align:center;">Let's work <span>together</span></h2>
+    <p class="contact-sub">Available for AI research projects, CAD digital asset development contracts, and physics-domain consulting. Based in Orlando — working remotely worldwide.</p>
+    <div class="contact-cards">
+      <div class="contact-card">
+        <div class="c-label">Phone</div>
+        <div class="c-value">+1 (407) 444-1266</div>
+      </div>
+      <div class="contact-card">
+        <div class="c-label">Email</div>
+        <div class="c-value">xbaee420@yahoo.com</div>
+      </div>
+      <div class="contact-card">
+        <div class="c-label">Location</div>
+        <div class="c-value">Orlando, FL 32808</div>
+      </div>
+    </div>
+    <a href="mailto:xbaee420@yahoo.com" class="btn-primary" style="font-size:1rem; padding:15px 36px;">Send a Message</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <span>Kiaya Able</span> · Physics & Mechanical Engineering · CAD Digital Asset Developer · Orlando, FL</p>
+</footer>
+
+</body>
+</html>
